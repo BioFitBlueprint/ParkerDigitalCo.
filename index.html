@@ -1,190 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parker Digital Co. | Web Design & Development</title>
-  <style>
-    /* Reset & CSS Variables */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    :root {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --accent-color: #38bdf8;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parker's Digital Co. — Web Design &amp; Development</title>
+<meta name="description" content="Parker's Digital Co. — freelance web design and development. Clean, modern websites built to help small businesses grow.">
+<meta name="theme-color" content="#0A0C10">
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      font-family: var(--font-family);
-      line-height: 1.6;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
-    /* Layout Components */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 5%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+<style>
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.5px;
-    }
+  /* ============================================================
+     TOKENS
+     ============================================================ */
+  :root{
+    --ink:      #15171B;   /* body text on light sections */
+    --caviar:   #0A0C10;   /* primary brand black */
+    --charcoal: #181B21;   /* secondary dark, gradient partner */
+    --blue:     #2C5C97;   /* primary brand blue */
+    --blue-br:  #6FA0D6;   /* bright blue, for use on dark backgrounds */
+    --steel:    #666C74;   /* muted gray text */
+    --mist:     #F0EFEB;   /* light gray section */
+    --sand:     #F4EEE1;   /* beige section */
+    --paper:    #FBFAF7;   /* near-white / header */
+    --line:     #E2DFD6;   /* hairline border, light sections */
+    --line-dk:  rgba(255,255,255,0.12); /* hairline border, dark sections */
 
-    .logo span {
-      color: var(--accent-color);
-    }
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 
-    .btn {
-      display: inline-block;
-      background-color: var(--accent-color);
-      color: #000;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: opacity 0.2s ease;
-    }
+    --max: 1120px;
+  }
 
-    .btn:hover {
-      opacity: 0.9;
-    }
+  /* ============================================================
+     RESET / BASE
+     ============================================================ */
+  *,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  h1,h2,h3{ font-weight:700; letter-spacing:-0.02em; line-height:1.1; }
 
-    /* Hero Section */
-    .hero {
-      max-width: 1200px;
-      margin: 4rem auto;
-      padding: 0 5%;
-      text-align: center;
-    }
+  a:focus-visible,
+  button:focus-visible{
+    outline:2px solid var(--blue-br);
+    outline-offset:3px;
+    border-radius:2px;
+  }
 
-    .hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
+  .container{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
 
-    .hero p {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto 2rem auto;
-    }
+  .mono-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.02em;
+    color:var(--blue-br);
+  }
+  section .mono-tag{ color:var(--blue); }
+  section.on-dark .mono-tag{ color:var(--blue-br); }
 
-    /* Services & About Section */
-    .content-grid {
-      max-width: 1200px;
-      margin: 6rem auto;
-      padding: 0 5%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-    }
+  .mono-tag::before{
+    content:"";
+    width:14px;
+    height:1px;
+    background:currentColor;
+    opacity:0.7;
+  }
 
-    .card {
-      background-color: var(--card-bg);
-      padding: 2.5rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
+  section{ position:relative; padding:96px 0; }
+  @media (max-width:640px){ section{ padding:68px 0; } }
 
-    .card h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      color: var(--accent-color);
-    }
+  .eyebrow-row{ margin-bottom:18px; }
 
-    .card p {
-      color: var(--text-muted);
-    }
+  /* reveal-on-scroll (section-level, restrained) */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
 
-    .tool-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
 
-    .tag {
-      background-color: rgba(56, 189, 248, 0.1);
-      color: var(--accent-color);
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      font-size: 0.875rem;
-    }
+  /* ============================================================
+     HEX MARK (shared brand mark — hexagon + growth bars)
+     ============================================================ */
+  .hexmark rect{ fill:var(--blue); }
+  .hexmark rect.tall{ fill:var(--blue-br); }
+  .hexmark polygon{ fill:none; stroke:var(--blue); stroke-width:1.6; }
+  header .hexmark polygon{ stroke:var(--blue); }
+  footer .hexmark polygon{ stroke:var(--blue-br); }
+  footer .hexmark rect{ fill:var(--blue-br); }
+  footer .hexmark rect.tall{ fill:var(--mist); }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 3rem 5%;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-size: 0.875rem;
-    }
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(251,250,247,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow 0.3s ease;
+  }
+  header.is-scrolled{ box-shadow:0 6px 24px rgba(10,12,16,0.06); }
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.25rem;
-      }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:78px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-weight:600;
+    font-size:1rem;
+    letter-spacing:-0.01em;
+  }
+  .brand span{ color:var(--steel); font-weight:500; }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    font-family:var(--mono);
+    font-size:0.82rem;
+    color:var(--ink);
+  }
+  .nav-links a{ position:relative; padding:4px 0; }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:1.5px;
+    background:var(--blue);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:22px; height:1.6px;
+    background:var(--ink);
+    transition:transform 0.25s ease, opacity 0.25s ease;
+  }
+  .nav-toggle.is-open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2){ opacity:0; }
+  .nav-toggle.is-open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  @media (max-width:760px){
+    .nav-toggle{ display:flex; }
+    .nav-links{
+      position:fixed;
+      top:78px; left:0; right:0;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.3s ease;
     }
-  </style>
+    .nav-links.is-open{ max-height:260px; }
+    .nav-links a{ width:100%; padding:16px 28px; border-top:1px solid var(--line); }
+    .nav-links a::after{ display:none; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 1.6px) 0 0/26px 26px,
+      linear-gradient(155deg, var(--caviar) 0%, var(--charcoal) 100%);
+    color:var(--paper);
+    padding:130px 0 120px;
+    overflow:hidden;
+  }
+  .hero-inner{ position:relative; max-width:680px; }
+  .hero .hexmark-watermark{
+    position:absolute;
+    right:-60px; top:-40px;
+    width:420px; height:420px;
+    opacity:0.05;
+    pointer-events:none;
+  }
+  @media (max-width:900px){ .hero .hexmark-watermark{ display:none; } }
+
+  .hero h1{
+    font-size:clamp(2.5rem, 6vw, 4.1rem);
+    margin:20px 0 22px;
+  }
+  .hero .lede{
+    font-size:clamp(1.05rem, 2vw, 1.25rem);
+    color:#C9CDD3;
+    max-width:540px;
+    margin-bottom:34px;
+  }
+  .hero .lede strong{ color:var(--paper); font-weight:600; }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .pill{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:#D7DBE0;
+    border:1px solid var(--line-dk);
+    padding:8px 14px;
+    border-radius:100px;
+  }
+
+  .hero-load > *{
+    opacity:0;
+    transform:translateY(14px);
+    animation:hero-in 0.7s ease forwards;
+  }
+  .hero-load > *:nth-child(1){ animation-delay:0.05s; }
+  .hero-load > *:nth-child(2){ animation-delay:0.18s; }
+  .hero-load > *:nth-child(3){ animation-delay:0.32s; }
+  .hero-load > *:nth-child(4){ animation-delay:0.46s; }
+  @keyframes hero-in{ to{ opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion:reduce){
+    .hero-load > *{ opacity:1; transform:none; animation:none; }
+  }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about{ background:var(--sand); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:0 44px;
+  }
+  .about-rule{
+    width:1px;
+    background:linear-gradient(var(--blue), transparent);
+  }
+  .about h2{ font-size:clamp(1.7rem,3.4vw,2.3rem); margin-bottom:22px; }
+  .about p{ max-width:640px; margin-bottom:18px; color:var(--ink); }
+  .about p:last-child{ margin-bottom:0; }
+  @media (max-width:640px){
+    .about-grid{ grid-template-columns:1fr; }
+    .about-rule{ display:none; }
+  }
+
+  /* ============================================================
+     SERVICES
+     ============================================================ */
+  .services{ background:var(--paper); }
+  .services h2{ font-size:clamp(1.7rem,3.4vw,2.3rem); margin-bottom:44px; max-width:600px; }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:640px){ .card-grid{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--paper);
+    padding:34px 32px;
+  }
+  .card .icon{
+    width:38px; height:38px;
+    color:var(--blue);
+    margin-bottom:20px;
+  }
+  .card .icon svg{ width:100%; height:100%; }
+  .card h3{ font-size:1.05rem; font-weight:600; margin-bottom:8px; letter-spacing:-0.01em; }
+  .card p{ color:var(--steel); font-size:0.94rem; max-width:34ch; }
+
+  /* ============================================================
+     PHILOSOPHY
+     ============================================================ */
+  .philosophy{
+    background:linear-gradient(155deg, var(--caviar) 0%, var(--charcoal) 100%);
+    color:var(--paper);
+    text-align:center;
+  }
+  .philosophy .quote-mark{
+    font-family:var(--mono);
+    font-size:2.6rem;
+    color:var(--blue-br);
+    line-height:1;
+    margin-bottom:14px;
+  }
+  .philosophy blockquote{
+    font-size:clamp(1.4rem, 3.4vw, 2.15rem);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    max-width:760px;
+    margin:0 auto;
+    line-height:1.4;
+  }
+  .philosophy blockquote span{ color:var(--blue-br); }
+
+  /* ============================================================
+     CLOSING
+     ============================================================ */
+  .closing{ background:var(--mist); text-align:center; }
+  .closing-inner{ max-width:600px; margin:0 auto; }
+  .closing h2{ font-size:clamp(1.6rem,3.2vw,2.1rem); margin-bottom:18px; }
+  .closing p{ color:var(--ink); font-size:1.08rem; margin-bottom:26px; }
+  .closing .sig{ font-family:var(--mono); font-size:0.88rem; color:var(--steel); }
+  .closing .sig strong{ color:var(--ink); font-weight:600; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{
+    background:var(--caviar);
+    color:#9BA2AC;
+    padding:38px 0;
+  }
+  .footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#D7DBE0;
+    font-weight:600;
+    font-size:0.94rem;
+  }
+  footer .fine{ font-family:var(--mono); font-size:0.76rem; color:#6D7480; }
+
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">Parker Digital <span>Co.</span></div>
-    <a href="mailto:your-email@example.com" class="btn">Get in Touch</a>
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg class="hexmark" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+          <polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/>
+          <rect x="9.4" y="15.5" width="2.1" height="6.5"/>
+          <rect x="13" y="12" width="2.1" height="10" class="tall"/>
+          <rect x="16.6" y="8.5" width="2.1" height="13.5"/>
+        </svg>
+        Parker's Digital Co. <span>— Parker</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">about</a>
+        <a href="#services">what i do</a>
+        <a href="#philosophy">philosophy</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Helping Businesses Grow & Attract More Customers</h1>
-      <p>I design and build high-converting, modern websites that turn visitors into loyal clients.</p>
-      <a href="mailto:your-email@example.com" class="btn">Start Your Project</a>
-    </section>
-
-    <section class="content-grid">
-      <div class="card">
-        <h2>About Parker Digital Co.</h2>
-        <p>Founded by Parker, a dedicated freelance web developer and designer, Parker Digital Co. bridges the gap between clean aesthetics and real business results. Every site built is engineered to perform, rank, and grow your brand.</p>
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero on-dark" id="top">
+    <svg class="hexmark-watermark" viewBox="0 0 28 28" aria-hidden="true">
+      <polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/>
+      <rect x="9.4" y="15.5" width="2.1" height="6.5"/>
+      <rect x="13" y="12" width="2.1" height="10" class="tall"/>
+      <rect x="16.6" y="8.5" width="2.1" height="13.5"/>
+    </svg>
+    <div class="container hero-inner hero-load">
+      <span class="mono-tag">// software engineer &amp; web developer</span>
+      <h1>Hi, I'm Parker.</h1>
+      <p class="lede">
+        I'm the founder of <strong>Parker's Digital Co.</strong>, where I help small businesses
+        build clean, modern websites that actually work — and make it easier for customers
+        to understand what you offer and take action.
+      </p>
+      <div class="pill-row">
+        <span class="pill">web design</span>
+        <span class="pill">development</span>
+        <span class="pill">software engineering</span>
       </div>
+    </div>
+  </section>
 
-      <div class="card">
-        <h2>What I Do</h2>
-        <p>From full-scale custom site builds to UI/UX design overhauls, I handle every stage of development to deliver a seamless user experience that drives measurable business success.</p>
-      </div>
-
-      <div class="card">
-        <h2>Trusted Tools & Tech</h2>
-        <p>I build using reliable, industry-standard technologies to ensure your website is fast, secure, and easily scalable.</p>
-        <div class="tool-tags">
-          <span class="tag">HTML5 / CSS3</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Responsive Design</span>
-          <span class="tag">SEO Best Practices</span>
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section class="about reveal" id="about">
+    <div class="container">
+      <div class="eyebrow-row"><span class="mono-tag">// about</span></div>
+      <div class="about-grid">
+        <div class="about-rule"></div>
+        <div>
+          <h2>Why I do this</h2>
+          <p>
+            I got into web design because I saw how many businesses struggle with outdated
+            or confusing websites. My goal is to make the process easy, affordable, and
+            stress-free — while delivering something that looks high-quality and performs well.
+          </p>
+          <p>
+            I focus on creating simple, professional designs that make it easier for customers
+            to understand what you offer and take action. As a software engineer and web
+            developer, I use reliable, trusted tools and modern best practices, so every site
+            I build holds up to real standards — not just good-looking, but genuinely well-made.
+          </p>
+          <p>
+            Right now I'm growing my freelance practice one project at a time, working closely
+            with small businesses that want a website built to help them get more customers.
+          </p>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
+  <!-- ============================================================
+       SERVICES
+       ============================================================ -->
+  <section class="services reveal" id="services">
+    <div class="container">
+      <div class="eyebrow-row"><span class="mono-tag">// what i do</span></div>
+      <h2>What I specialize in</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="6.6" y1="6.5" x2="6.6" y2="6.5"/>
+              <line x1="9.4" y1="6.5" x2="9.4" y2="6.5"/>
+            </svg>
+          </div>
+          <h3>Clean, modern design</h3>
+          <p>Simple, professional layouts that make it easy for visitors to understand what you offer.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2.4"/>
+              <line x1="11" y1="18" x2="13" y2="18"/>
+            </svg>
+          </div>
+          <h3>Mobile-friendly layouts</h3>
+          <p>Every site is built to look and work great on phones, tablets, and desktops alike.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Fast, simple UX</h3>
+          <p>Streamlined experiences that help visitors find what they need and take action.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3,17 9,11 13,15 21,7"/>
+              <polyline points="14,7 21,7 21,14"/>
+            </svg>
+          </div>
+          <h3>Growing your presence</h3>
+          <p>Websites built with one goal in mind — helping your business attract more customers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PHILOSOPHY
+       ============================================================ -->
+  <section class="philosophy on-dark reveal" id="philosophy">
+    <div class="container">
+      <div class="quote-mark">&ldquo;</div>
+      <blockquote>
+        I believe a website shouldn't just look good <span>—</span> it should help your business grow.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CLOSING
+       ============================================================ -->
+  <section class="closing reveal">
+    <div class="container closing-inner">
+      <h2>Let's build something great</h2>
+      <p>
+        If you're looking for someone who's easy to work with and focused on real results,
+        I'd love to help.
+      </p>
+      <div class="sig"><strong>Parker</strong> — Founder, Parker's Digital Co.</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
   <footer>
-    <p>&copy; 2026 Parker Digital Co. All rights reserved. Designed & Built by Parker.</p>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="hexmark" width="20" height="20" viewBox="0 0 28 28" aria-hidden="true">
+          <polygon points="14,1.5 25,7.75 25,20.25 14,26.5 3,20.25 3,7.75"/>
+          <rect x="9.4" y="15.5" width="2.1" height="6.5"/>
+          <rect x="13" y="12" width="2.1" height="10" class="tall"/>
+          <rect x="16.6" y="8.5" width="2.1" height="13.5"/>
+        </svg>
+        Parker's Digital Co.
+      </div>
+      <div class="fine">&copy; 2026 · Web Design &amp; Development</div>
+    </div>
   </footer>
+
+  <script>
+    // Mobile nav toggle
+    var toggle = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        links.classList.remove('is-open');
+        toggle.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Header shadow on scroll
+    var header = document.getElementById('site-header');
+    window.addEventListener('scroll', function(){
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    }, { passive:true });
+
+    // Restrained section-level reveal
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.12 });
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-visible'); });
+    }
+  </script>
 
 </body>
 </html>
